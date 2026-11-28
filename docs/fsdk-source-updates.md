@@ -24,9 +24,10 @@ including one that moves FSDK's Ghostscript:
   `elements/freedesktop-sdk.bst` at the pinned fsdk-containers commit and stamps
   them as the `io.projectbluefin.fsdk.*` labels and index annotations.
 
-Renovate automerges the PR once `just validate` passes (the merge queue is
-off); the push to `main` then runs the full native amd64 and arm64 build and
-`just verify`, and publishes only if they pass. Reverting
+Renovate automerges the PR: once `just validate` passes, the PR enters the
+merge queue, which runs the full native amd64 and arm64 build and `just verify`
+before the change lands. The push to `main` is then rebuilt and verified again,
+and published only if that passes. Reverting
 the PR is the rollback. Hosted Renovate cannot run repository scripts, so the
 bump must stay a complete, buildable change on its own.
 

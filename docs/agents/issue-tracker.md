@@ -37,9 +37,9 @@ second copy of a ticket in `.scratch/`.
 
 Real-image behavior, not synthetic mock echoes, proves shipping behavior:
 
-- Pull requests run `just validate`; the merge queue is off, so the full
-  native build and `just verify` run on `main` after a change lands and gate
-  publication.
+- Pull requests run `just validate`; the merge queue runs the full native
+  build and `just verify` before a change lands, and they run again on `main`
+  to gate publication.
 - `just verify` is the authoritative appliance gate: it validates the
   BuildStream graph and CUPS patch chain, starts the **real** OCI image,
   exercises every driver slice, verifies lifecycle and persistence, audits the
