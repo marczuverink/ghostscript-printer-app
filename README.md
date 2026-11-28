@@ -440,8 +440,9 @@ podman run -d \
 ```
 
 Open `http://localhost:8000/` and use the web interface to add a printer.
-`PORT` is optional; without it, the application selects port 8000 or the next
-available port. Host networking is required for local-network printer discovery.
+`PORT` is optional; without it, the application listens on port 8532, or the next
+free port if 8532 is taken (PAPPL starts after 7999 + UID % 1000, and the image runs
+as UID 65532). Host networking is required for local-network printer discovery.
 The named volume preserves Printer Application state and user-edited driver
 configuration across upgrades. Startup uses umask `077` and restricts the CUPS,
 TLS-key, and spool directories to the runtime user (`0700`). Existing TLS and
