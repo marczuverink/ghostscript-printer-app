@@ -552,8 +552,9 @@ and pappl-retrofit come from the shared printing base of
 `elements/fsdk-containers.bst`; FSDK itself comes through that junction. CI
 seeds the base from its cosign-verified `printing-base-devel` bundle, and
 Renovate ([`renovate.json`](renovate.json)) proposes and automerges junction
-bumps to fsdk-containers `main`; with the merge queue off, the full native
-build and `just verify` then run on `main` and gate publication.
+bumps to fsdk-containers `main`; the merge queue runs the full native
+build and `just verify` before a bump lands, and they run again on `main` to
+gate publication.
 
 For real hardware, follow the separate
 [USB and network printer validation procedure](docs/oci-physical-validation.md).
@@ -569,10 +570,10 @@ rebuilds and saves it per architecture on `main` pushes and nightly (saved only 
 ### Development and releases
 
 Open OCI development PRs against `main`; Renovate's fsdk-containers bumps land
-there too. Pull requests run `just validate`. The merge queue is off, so a
-change reaches `main` when its pull request is merged; the full native amd64
-and arm64 build and `just verify` then run on `main`, where they gate what is
-published. `just validate` also runs the Python unit tests in `tests/`; the
+there too. Pull requests run `just validate`. The merge queue is on, so a
+change reaches `main` only after the full native amd64 and arm64 build and
+`just verify` pass in the queue; they run again on `main`, where they gate what
+is published. `just validate` also runs the Python unit tests in `tests/`; the
 install-pin gate needs PyYAML (`pip install -r .github/requirements-ci.txt`).
 
 Every push to `main` publishes: `registry-actions.yml` rebuilds and verifies
